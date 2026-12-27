@@ -25,7 +25,7 @@ private func testCases() -> [TestCase] {
             centralManagerState: .unknown,
             action: nil,
             expected: [.idle(requestedDiscovery: false)],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t1",
@@ -34,9 +34,9 @@ private func testCases() -> [TestCase] {
             action: { centralManager, _ in centralManager.didUpdateStateSubject.value = .poweredOn },
             expected: [
                 .idle(requestedDiscovery: true),
-                .discovering([], []),
+                .discovering(.empty),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t2",
@@ -47,7 +47,7 @@ private func testCases() -> [TestCase] {
                 .idle(requestedDiscovery: false),
                 .idle(requestedDiscovery: true),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t3",
@@ -56,9 +56,9 @@ private func testCases() -> [TestCase] {
             action: { _, discovery in discovery.startScan() },
             expected: [
                 .ready,
-                .discovering([], []),
+                .discovering(.empty),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t4",
@@ -67,13 +67,13 @@ private func testCases() -> [TestCase] {
             action: { centralmanager, _ in centralmanager.didUpdateStateSubject.value = .poweredOn },
             expected: [
                 .idle(requestedDiscovery: true),
-                .discovering([], []),
+                .discovering(.empty),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t5",
-            discoveryState: .discovering([], []),
+            discoveryState: .discovering(.empty),
             centralManagerState: .poweredOn,
             action: { centralmanager, _ in
                 centralmanager.didDiscoverPeripheralSubject
@@ -88,42 +88,45 @@ private func testCases() -> [TestCase] {
                     ))
             },
             expected: [
-                .discovering([], []),
-                .discovering([
-                    StubPeripheralModel(state: .init(
-                        uuid: StubUUID.from(byte: 1),
-                        name: .success("Example"),
-                        rssi: .success(-50),
-                        manufacturerData: nil,
-                        advertisementData: [:],
-                        connection: .disconnected,
-                        discovery: .notDiscoveredYet
-                    )).eraseToAny(),
-                ], [StubUUID.from(byte: 1)]),
+                .discovering(.empty),
+                .discovering(.init(ordered: [
+                    .init(
+                        peripheral: StubPeripheralModel(state: .init(
+                            uuid: StubUUID.from(byte: 1),
+                            name: .success("Example"),
+                            rssi: .success(-50),
+                            manufacturerData: nil,
+                            advertisementData: [:],
+                            connection: .disconnected,
+                            discovery: .notDiscoveredYet
+                        )),
+                        connection: StubConnectionModel(state: .disconnected)
+                    ),
+                ])),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t6",
-            discoveryState: .discovering([], []),
+            discoveryState: .discovering(.empty),
             centralManagerState: .poweredOn,
             action: { _, discoveryModel in discoveryModel.stopScan() },
             expected: [
-                .discovering([], []),
-                .discovered([], []),
+                .discovering(.empty),
+                .discovered(.empty),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t7",
-            discoveryState: .discovered([], []),
+            discoveryState: .discovered(.empty),
             centralManagerState: .poweredOn,
             action: { _, discoveryModel in discoveryModel.startScan() },
             expected: [
-                .discovered([], []),
-                .discovering([], []),
+                .discovered(.empty),
+                .discovering(.empty),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t8",
@@ -134,7 +137,7 @@ private func testCases() -> [TestCase] {
                 .idle(requestedDiscovery: false),
                 .discoveryFailed(.unsupported),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t9",
@@ -145,7 +148,7 @@ private func testCases() -> [TestCase] {
                 .idle(requestedDiscovery: true),
                 .discoveryFailed(.unsupported),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t10",
@@ -156,7 +159,7 @@ private func testCases() -> [TestCase] {
                 .idle(requestedDiscovery: false),
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t11",
@@ -167,7 +170,7 @@ private func testCases() -> [TestCase] {
                 .idle(requestedDiscovery: true),
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t12",
@@ -178,29 +181,29 @@ private func testCases() -> [TestCase] {
                 .ready,
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t13",
-            discoveryState: .discovering([], []),
+            discoveryState: .discovering(.empty),
             centralManagerState: .poweredOn,
             action: { centralManager, _ in centralManager.didUpdateStateSubject.value = .poweredOff },
             expected: [
-                .discovering([], []),
+                .discovering(.empty),
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t14",
-            discoveryState: .discovered([], []),
+            discoveryState: .discovered(.empty),
             centralManagerState: .poweredOn,
             action: { centralManager, _ in centralManager.didUpdateStateSubject.value = .poweredOff },
             expected: [
-                .discovered([], []),
+                .discovered(.empty),
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t15",
@@ -211,7 +214,7 @@ private func testCases() -> [TestCase] {
                 .discoveryFailed(.unauthorized),
                 .discoveryFailed(.powerOff),
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t16",
@@ -222,7 +225,7 @@ private func testCases() -> [TestCase] {
                 .discoveryFailed(.unauthorized),
                 .ready
             ],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
     ]
 }

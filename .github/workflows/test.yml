@@ -16,7 +16,6 @@ jobs:
     strategy:
       matrix:
         os:
-          - macOS
           - iOS
 
     steps:
@@ -24,11 +23,6 @@ jobs:
         uses: actions/checkout@v4.1.6
         with:
           submodules: recursive
-
-      - name: Setup Swift
-        uses: swift-actions/setup-swift@v2.0.0
-        with:
-          swift-version: '5.10'
 
       - uses: actions/cache@v4.3.0
         with:

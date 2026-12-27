@@ -21,7 +21,7 @@ public struct CharacteristicView: View {
         self._characteristicBinding = StateObject(wrappedValue: ViewBinding(source: characteristicModel.eraseToAny()))
         self.characteristicLogger = CharacteristicModelLogger(
             observing: characteristicModel,
-            loggingBy: deps.logger
+            loggingBy: deps.global.logger
         )
         self.deps = deps
     }

@@ -1,4 +1,5 @@
 {
+  "originHash" : "8cf1f75336aa402f7ec4972503bb599393b88b04dc4d3e98e103a74f81d8d1e4",
   "pins" : [
     {
       "identity" : "core-bluetooth-testable",
@@ -71,25 +72,7 @@
         "revision" : "109a9f7a47b40d8d82afa8a692472217c4da55a1",
         "version" : "2.0.0"
       }
-    },
-    {
-      "identity" : "swift-syntax",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-syntax.git",
-      "state" : {
-        "revision" : "4c6cc0a3b9e8f14b3ae2307c5ccae4de6167ac2c",
-        "version" : "600.0.0-prerelease-2024-06-12"
-      }
-    },
-    {
-      "identity" : "swift-testing",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-testing.git",
-      "state" : {
-        "revision" : "69d59cfc76e5daf498ca61f5af409f594768eef9",
-        "version" : "0.10.0"
-      }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 
 import PackageDescription
 
@@ -29,7 +29,6 @@ let package = Package(
         .package(url: "https://github.com/cezheng/Fuzi.git", .upToNextMajor(from: "3.1.3")),
         .package(url: "https://github.com/Kuniwak/MirrorDiffKit.git", .upToNextMajor(from: "6.0.0")),
         .package(url: "https://github.com/Nirma/SFSymbol.git", .upToNextMajor(from: "2.3.0")),
-        .package(url: "https://github.com/apple/swift-testing.git", from: "0.10.0"),
         .package(url: "https://github.com/jayrhynas/EditMenu.git", from: "0.0.1"),
     ],
     targets: [
@@ -39,6 +38,10 @@ let package = Package(
         ),
         .target(
             name: "Documents",
+            dependencies: [
+                .bleMacro,
+                .fuzi,
+            ],
             swiftSettings: SwiftSetting.allCases
         ),
         .target(
@@ -54,8 +57,8 @@ let package = Package(
             dependencies: [
                 .catalogs,
                 .bleAssignedNumbers,
-                .testing,
             ],
+            exclude: ["CatalogTests.xctestplan"],
             swiftSettings: SwiftSetting.allCases
         ),
         .target(
@@ -69,8 +72,8 @@ let package = Package(
             name: "ConcurrentCombineTests",
             dependencies: [
                 .concurrentCombine,
-                .testing,
             ],
+            exclude: ["ConcurrentCombineTests.xctestplan"],
             swiftSettings: SwiftSetting.allCases
         ),
         .target(
@@ -81,8 +84,8 @@ let package = Package(
             name: "TaskExtensionTests",
             dependencies: [
                 .taskExtensions,
-                .testing,
             ],
+            exclude: ["TaskExtensionTests.xctestplan"],
             swiftSettings: SwiftSetting.allCases
         ),
         .target(
@@ -131,8 +134,8 @@ let package = Package(
                 .models,
                 .modelStubs,
                 .mirrorDiffKit,
-                .testing,
             ],
+            exclude: ["ModelTests.xctestplan"],
             swiftSettings: SwiftSetting.allCases
         ),
         .target(
@@ -162,7 +165,10 @@ let package = Package(
             name: "PreviewHelper",
             swiftSettings: SwiftSetting.allCases
         ),
-    ]
+    ],
+    // NOTE: CoreBluetooth has no Sendable annotations, and this package passes its objects across tasks.
+    //       The Swift 6 language mode would need `@unchecked Sendable` everywhere, which checks nothing.
+    swiftLanguageModes: [.v5]
 )
 
 private extension Target.Dependency {
@@ -190,72 +196,23 @@ private extension Target.Dependency {
     static let mirrorDiffKit: Self = .product(name: "MirrorDiffKit", package: "MirrorDiffKit")
     static let fuzi: Self = .product(name: "Fuzi", package: "Fuzi")
     static let sfSymbol: Self = "SFSymbol"
-    static let testing: Self = .product(name: "Testing", package: "swift-testing")
     static let editMenu: Self = .product(name: "EditMenu", package: "EditMenu")
 }
 
 
 extension SwiftSetting {
-    /// Forward-scan matching for trailing closures
-    /// - Version: Swift 5.3
-    /// - Since: SwiftPM 5.8
-    /// - SeeAlso: [SE-0286: Forward-scan matching for trailing closures](https://github.com/apple/swift-evolution/blob/main/proposals/0286-forward-scan-trailing-closures.md)
-    static let forwardTrailingClosures: Self = .enableUpcomingFeature("ForwardTrailingClosures")
     /// Introduce existential `any`
     /// - Version: Swift 5.6
     /// - Since: SwiftPM 5.8
     /// - SeeAlso: [SE-0335: Introduce existential `any`](https://github.com/apple/swift-evolution/blob/main/proposals/0335-existential-any.md)
     static let existentialAny: Self = .enableUpcomingFeature("ExistentialAny")
-    /// Regex Literals
-    /// - Version: Swift 5.7
-    /// - Since: SwiftPM 5.8
-    /// - SeeAlso: [SE-0354: Regex Literals](https://github.com/apple/swift-evolution/blob/main/proposals/0354-regex-literals.md)
-    static let bareSlashRegexLiterals: Self = .enableUpcomingFeature("BareSlashRegexLiterals")
-    /// Concise magic file names
-    /// - Version: Swift 5.8
-    /// - Since: SwiftPM 5.8
-    /// - SeeAlso: [SE-0274: Concise magic file names](https://github.com/apple/swift-evolution/blob/main/proposals/0274-magic-file.md)
-    static let conciseMagicFile: Self = .enableUpcomingFeature("ConciseMagicFile")
-    /// Importing Forward Declared Objective-C Interfaces and Protocols
-    /// - Version: Swift 5.9
-    /// - Since: SwiftPM 5.9
-    /// - SeeAlso: [SE-0384: Importing Forward Declared Objective-C Interfaces and Protocols](https://github.com/apple/swift-evolution/blob/main/proposals/0384-importing-forward-declared-objc-interfaces-and-protocols.md)
-    static let importObjcForwardDeclarations: Self = .enableUpcomingFeature("ImportObjcForwardDeclarations")
-    /// Remove Actor Isolation Inference caused by Property Wrappers
-    /// - Version: Swift 5.9
-    /// - Since: SwiftPM 5.9
-    /// - SeeAlso: [SE-0401: Remove Actor Isolation Inference caused by Property Wrappers](https://github.com/apple/swift-evolution/blob/main/proposals/0401-remove-property-wrapper-isolation.md)
-    static let disableOutwardActorInference: Self = .enableUpcomingFeature("DisableOutwardActorInference")
-    /// Deprecate `@UIApplicationMain` and `@NSApplicationMain`
-    /// - Version: Swift 5.10
-    /// - Since: SwiftPM 5.10
-    /// - SeeAlso: [SE-0383: Deprecate `@UIApplicationMain` and `@NSApplicationMain`](https://github.com/apple/swift-evolution/blob/main/proposals/0383-deprecate-uiapplicationmain-and-nsapplicationmain.md)
-    static let deprecateApplicationMain: Self = .enableUpcomingFeature("DeprecateApplicationMain")
-    /// Isolated default value expressions
-    /// - Version: Swift 5.10
-    /// - Since: SwiftPM 5.10
-    /// - SeeAlso: [SE-0411: Isolated default value expressions](https://github.com/apple/swift-evolution/blob/main/proposals/0411-isolated-default-values.md)
-    static let isolatedDefaultValues: Self = .enableUpcomingFeature("IsolatedDefaultValues")
-    /// Strict concurrency for global variables
-    /// - Version: Swift 5.10
-    /// - Since: SwiftPM 5.10
-    /// - SeeAlso: [SE-0412: Strict concurrency for global variables](https://github.com/apple/swift-evolution/blob/main/proposals/0412-strict-concurrency-for-global-variables.md)
-    static let globalConcurrency: Self = .enableUpcomingFeature("GlobalConcurrency")
 }
 
 
 extension SwiftSetting {
     public static var allCases: [Self] {
         [
-            .forwardTrailingClosures,
             .existentialAny,
-            .bareSlashRegexLiterals,
-            .conciseMagicFile,
-            .importObjcForwardDeclarations,
-            .disableOutwardActorInference,
-            .deprecateApplicationMain,
-            .isolatedDefaultValues,
-            .globalConcurrency,
         ]
     }
 }

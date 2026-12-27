@@ -9,17 +9,12 @@ Logs:
 	mkdir Logs
 
 .PHONY: test
-test: test-macOS test-iOS
-
-.PHONY: test-macOS
-test-macOS:
-	# ====== Test on macOS ======
-	cd ./Packages/Package && swift test
+test: test-iOS
 
 .PHONY: test-iOS
 test-iOS: Logs
 	# ====== Test on iOS ======
-	"${XCODEBUILD_SCRIPTS_PATH}/test" "${SCHEME}" "iOS-17-" "iPhone " "Logs/xcodebuild-test-iOS.log" "build/junit-iOS.xml"
+	"${XCODEBUILD_SCRIPTS_PATH}/test" "${SCHEME}" "iOS-" "iPhone " "Logs/xcodebuild-test-iOS.log" "build/junit-iOS.xml"
 
 .PHONY: clean
 clean:

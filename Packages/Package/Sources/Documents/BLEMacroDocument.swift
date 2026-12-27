@@ -10,6 +10,12 @@ public struct BLEMacroDocument: FileDocument {
     public static let writableContentTypes: [UTType] = [.bleMacro]
     
     
+    /// Creates an empty macro for a new document.
+    public init() {
+        self.macro = Macro(name: "", icon: .play)
+    }
+    
+    
     public init(configuration: ReadConfiguration) throws {
         guard let data = configuration.file.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
