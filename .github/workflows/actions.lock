@@ -6,9 +6,6 @@ workflows:
     '.github/workflows/actionlint.yml':
         - 'actions/checkout@v4.1.6'
         - 'reviewdog/action-actionlint@v1.46.0'
-    '.github/workflows/build.yml':
-        - 'actions/checkout@v4.1.6'
-        - 'actions/upload-artifact@v4.3.3'
     '.github/workflows/test.yml':
         - 'actions/cache@v4.3.0'
         - 'actions/checkout@v4.1.6'
