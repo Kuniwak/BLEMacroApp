@@ -41,83 +41,83 @@ private func testCases() -> [TestCase] {
             description: "t1",
             connection: .initialState(isConnectable: false),
             expected: [.notConnectable],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t2",
             connection: .initialState(isConnectable: true),
             expected: [.disconnected],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t3",
             connection: .disconnected,
             action: { connection, _ in connection.connect() },
             expected: [.disconnected, .connecting],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "refuse disconnect on disconnected",
             connection: .disconnected,
             action: { connection, _ in connection.disconnect() },
             expected: [.disconnected, .disconnected],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "refuse connect on connecting",
             connection: .connecting,
             action: { connection, _ in connection.connect() },
             expected: [.connecting, .connecting],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "refuse disconnect on connecting",
             connection: .connecting,
             action: { connection, _ in connection.connect() },
             expected: [.connecting, .connecting],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t4",
             connection: .connecting,
             action: { _, peripheral in peripheral.didConnectPeripheralSubject.send(StubPeripheral()) },
             expected: [.connecting, .connected],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t5",
             connection: .connecting,
             action: { _, peripheral in peripheral.didFailToConnectPeripheralSubject.send((peripheral: StubPeripheral(), error: TestError())) },
             expected: [.connecting, .connectionFailed(.init(description: "TEST"))],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "refuse connect connected",
             connection: .connected,
             action: { connection, _ in connection.connect() },
             expected: [.connected, .connected],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t6",
             connection: .connectionFailed(.init(description: "TEST")),
             action: { connection, _ in connection.connect() },
             expected: [.connectionFailed(.init(description: "TEST")), .connecting],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t7",
             connection: .connected,
             action: { connection, _ in connection.disconnect() },
             expected: [.connected, .disconnecting],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
         TestCase(
             description: "t8",
             connection: .disconnecting,
             action: { _, peripheral in peripheral.didDisconnectPeripheralSubject.send((peripheral: StubPeripheral(), error: nil)) },
             expected: [.disconnecting, .disconnected],
-            sourceLocation: SourceLocation()
+            sourceLocation: #_sourceLocation
         ),
     ]
 }

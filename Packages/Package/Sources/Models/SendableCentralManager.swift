@@ -5,7 +5,7 @@ import CoreBluetoothTestable
 import Logger
 
 
-public protocol SendableCentralManagerProtocol: AnyActor {
+public protocol SendableCentralManagerProtocol: Actor {
     nonisolated var state: CBManagerState { get }
     nonisolated var didUpdateState: AnyPublisher<CBManagerState, Never> { get }
     nonisolated var didDiscoverPeripheral: AnyPublisher<(peripheral: any PeripheralProtocol, advertisementData: [String: Any], rssi: NSNumber), Never> { get }

@@ -44,13 +44,13 @@ public struct RootView: View {
                 ),
                 initialSearchQuery: SearchQuery(rawValue: "")
             ),
-            deps: GlobalDependencyBag(
+            holding: GlobalDependencyBag(
                 logger: Logger(
                     severity: logConfigurations.severity,
                     writer: OSLogWriter(logConfigurations.app)
                 )
-                )
-    )
+            )
+        )
     }
 
     
@@ -58,7 +58,7 @@ public struct RootView: View {
         TabView {
             PeripheralSearchView(
                 observing: searchModel,
-                loggingBy: deps.logger
+                holding: deps
             )
             .tabItem {
                 VStack {
@@ -80,5 +80,5 @@ public struct RootView: View {
 
 
 #Preview {
-    RootView(searchModel: StubPeripheralSearchModel(), logger: NullLogger())
+    RootView(searchModel: StubPeripheralSearchModel(), holding: .makeStub())
 }
